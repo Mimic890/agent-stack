@@ -8,44 +8,44 @@ My AI stack — what I actually use. This is not a "top 50 tools" list: everythi
 
 ## Skills
 
-### 1. [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator)
+### 1. [writing-skills](https://github.com/obra/superpowers/tree/main/skills/writing-skills)
 
-Meta-skill that creates, tests and tunes other skills.
+Writing skills as TDD — baseline failure first, then the smallest skill that fixes it.
 
-Walks an agent through the whole skill lifecycle: interviews the intent, drafts the skill, writes test prompts, runs evals, shows the results and iterates. Ships scripts for quantitative benchmarks and description tuning.
+From superpowers. Treats a skill like production code: run a pressure scenario, watch the agent fail without the skill, write the minimal skill, verify compliance, then close the loopholes the agent rationalises its way into. Plain Markdown, no scripts, works in any harness.
 
-`212 423★ · last push 2026-12-22 · license none`
+`343 985★ · last push 2026-12-25 · license MIT`
 
 <details><summary>Install</summary>
 
 **claude-code**
 
 ```sh
-npx skills add anthropics/skills --skill skill-creator -a claude-code -g
+npx skills add obra/superpowers --skill writing-skills -a claude-code -g
 ```
 
 **codex**
 
 ```sh
-Built in — type `$skill-creator` in Codex, nothing to install.
+npx skills add obra/superpowers --skill writing-skills -a codex -g
 ```
 
 **opencode**
 
 ```sh
-npx skills add anthropics/skills --skill skill-creator -a opencode -g
+npx skills add obra/superpowers --skill writing-skills -a opencode -g
 ```
 
 **pi**
 
 ```sh
-npx skills add anthropics/skills --skill skill-creator -a pi -g
+npx skills add obra/superpowers --skill writing-skills -a pi -g
 ```
 
 **hermes**
 
 ```sh
-cp -r skills/skill-creator ~/.hermes/skills/meta/skill-creator
+cp -r superpowers/skills/writing-skills ~/.hermes/skills/meta/writing-skills
 ```
 
 </details>
@@ -96,13 +96,13 @@ npx skills add DietrichGebert/ponytail --skill ponytail -a hermes-agent -g
 
 </details>
 
-### 3. [office-files (docx · pdf · pptx · xlsx)](https://github.com/anthropics/skills/tree/main/skills) ⏳
+### 3. [office-files (docx · pdf · pptx · xlsx)](https://github.com/anthropics/skills/tree/main/skills)
 
 Anthropic's four document skills — read, write and edit Word, PDF, PowerPoint and Excel files.
 
 One skill per format: docx, pdf, pptx and xlsx. They handle the ugly parts (OOXML internals, PDF forms and extraction, slide layouts, spreadsheets with formulas) so the agent does not hand-roll a converter. Useful for real documents no matter what the agent codes in.
 
-*Added without a test — nobody likes office formats.*
+*Tested — it just works.*
 
 `212 427★ · last push 2026-12-22 · license none`
 

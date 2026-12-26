@@ -12,35 +12,36 @@ categories:
   - {id: sites, title: "Sites & services"}
 
 entries:
-  - id: skill-creator
+  - id: writing-skills
     category: skills
     rank: 1
-    name: skill-creator
-    url: https://github.com/anthropics/skills/tree/main/skills/skill-creator
-    summary: Meta-skill that creates, tests and tunes other skills.
+    name: writing-skills
+    url: https://github.com/obra/superpowers/tree/main/skills/writing-skills
+    summary: Writing skills as TDD — baseline failure first, then the smallest skill that fixes it.
     description: >
-      Walks an agent through the whole skill lifecycle: interviews the intent,
-      drafts the skill, writes test prompts, runs evals, shows the results and
-      iterates. Ships scripts for quantitative benchmarks and description tuning.
+      From superpowers. Treats a skill like production code: run a pressure
+      scenario, watch the agent fail without the skill, write the minimal skill,
+      verify compliance, then close the loopholes the agent rationalises its way
+      into. Plain Markdown, no scripts, works in any harness.
     install:
       - agent: claude-code
-        cmd: npx skills add anthropics/skills --skill skill-creator -a claude-code -g
+        cmd: npx skills add obra/superpowers --skill writing-skills -a claude-code -g
       - agent: codex
-        cmd: Built in — type `$skill-creator` in Codex, nothing to install.
+        cmd: npx skills add obra/superpowers --skill writing-skills -a codex -g
       - agent: opencode
-        cmd: npx skills add anthropics/skills --skill skill-creator -a opencode -g
+        cmd: npx skills add obra/superpowers --skill writing-skills -a opencode -g
       - agent: pi
-        cmd: npx skills add anthropics/skills --skill skill-creator -a pi -g
+        cmd: npx skills add obra/superpowers --skill writing-skills -a pi -g
       - agent: hermes
-        cmd: cp -r skills/skill-creator ~/.hermes/skills/meta/skill-creator
+        cmd: cp -r superpowers/skills/writing-skills ~/.hermes/skills/meta/writing-skills
     used: true
-    tested: true
+    tested: false
     notes: ""
     github: # auto — rewritten by scripts/sync.py
-      repo: anthropics/skills
-      stars: 212423
-      pushed: 2026-12-22
-      license: none
+      repo: obra/superpowers
+      stars: 343985
+      pushed: 2026-12-25
+      license: MIT
       checked: 2026-12-26
 
   - id: cloudflare-mcp
@@ -131,9 +132,9 @@ entries:
         cmd: npx skills add anthropics/skills --skill docx --skill pdf --skill pptx --skill xlsx -a pi -g
       - agent: hermes
         cmd: cp -r anthropics/skills/skills/{docx,pdf,pptx,xlsx} ~/.hermes/skills/documents/
-    used: false
-    tested: false
-    notes: Added without a test — nobody likes office formats.
+    used: true
+    tested: true
+    notes: Tested — it just works.
     github:
       repo: anthropics/skills
       stars: 212427
