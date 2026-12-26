@@ -6,6 +6,7 @@ Usage: python scripts/sync.py [--no-network]
 from __future__ import annotations
 
 import datetime as dt
+import re
 import json
 import os
 import sys
@@ -67,6 +68,11 @@ def sync_stats(data, offline: bool) -> bool:
     return changed
 
 
+def slug(text: str) -> str:
+    """GitHub heading anchor: lowercase, drop non-word chars, spaces -> hyphens."""
+    return re.sub(r"[^\w\- ]", "", text.lower()).replace(" ", "-")
+
+
 def q(s: str) -> str:
     """Escape a cell/line for markdown."""
     return " ".join(str(s).split())
@@ -109,26 +115,22 @@ def render(data) -> str:
         if not items:
             continue
         title = titles.get(cid, cid)
-        out.append(f'<a id="cat-{cid}"></a>')
-        out.append("")
         out.append(f"## {title}")
         out.append("")
-        toc.append(f"- [{title}](#cat-{cid})")
+        toc.append(f"- [{title}](#{slug(title)})")
         for i, e in enumerate(items, 1):
             name = e.get("name", e.get("id", "?"))
             url = e.get("url", "")
-            eid = str(e.get("id", f"item-{i}"))
             if e.get("used"):
                 badge = ""
             elif e.get("tested"):
                 badge = " 🧪"
             else:
                 badge = " ⏳"
-            out.append(f'<a id="entry-{eid}"></a>')
-            out.append("")
+            plain = f"{i}. {name}{badge}"
             out.append(f"### {i}. [{name}]({url}){badge}")
             out.append("")
-            toc.append(f"  - {i}. [{name}](#entry-{eid})")
+            toc.append(f"  - {i}. [{name}](#{slug(plain)})")
             if e.get("summary"):
                 out.append(q(e["summary"]))
                 out.append("")

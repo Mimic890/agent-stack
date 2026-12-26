@@ -8,22 +8,18 @@ My AI stack — what I actually use. This is not a "top 50 tools" list: everythi
 
 <details><summary>Contents</summary>
 
-- [Skills](#cat-skills)
-  - 1. [writing-skills](#entry-writing-skills)
-  - 2. [ponytail](#entry-ponytail)
-  - 3. [office-files (docx · pdf · pptx · xlsx)](#entry-office-files)
-  - 4. [deep-research](#entry-deep-research)
-  - 5. [dispatching-parallel-agents](#entry-dispatching-parallel-agents)
-- [MCP / API](#cat-mcp-api)
-  - 1. [Cloudflare MCP](#entry-cloudflare-mcp)
+- [Skills](#skills)
+  - 1. [writing-skills](#1-writing-skills)
+  - 2. [ponytail](#2-ponytail)
+  - 3. [office-files (docx · pdf · pptx · xlsx)](#3-office-files-docx--pdf--pptx--xlsx)
+  - 4. [deep-research](#4-deep-research-)
+  - 5. [dispatching-parallel-agents](#5-dispatching-parallel-agents-)
+- [MCP / API](#mcp--api)
+  - 1. [Cloudflare MCP](#1-cloudflare-mcp-)
 
 </details>
 
-<a id="cat-skills"></a>
-
 ## Skills
-
-<a id="entry-writing-skills"></a>
 
 ### 1. [writing-skills](https://github.com/obra/superpowers/tree/main/skills/writing-skills)
 
@@ -66,8 +62,6 @@ cp -r superpowers/skills/writing-skills ~/.hermes/skills/meta/writing-skills
 ```
 
 </details>
-
-<a id="entry-ponytail"></a>
 
 ### 2. [ponytail](https://github.com/DietrichGebert/ponytail)
 
@@ -115,8 +109,6 @@ npx skills add DietrichGebert/ponytail --skill ponytail -a hermes-agent -g
 
 </details>
 
-<a id="entry-office-files"></a>
-
 ### 3. [office-files (docx · pdf · pptx · xlsx)](https://github.com/anthropics/skills/tree/main/skills)
 
 Anthropic's four document skills — read, write and edit Word, PDF, PowerPoint and Excel files.
@@ -161,8 +153,6 @@ cp -r anthropics/skills/skills/{docx,pdf,pptx,xlsx} ~/.hermes/skills/documents/
 
 </details>
 
-<a id="entry-deep-research"></a>
-
 ### 4. [deep-research](https://github.com/google-gemini/demolab/tree/main/skills/deep-research) ⏳
 
 Multi-agent research — parallel subagents, primary sources, one cited report.
@@ -204,8 +194,6 @@ cp -r demolab/skills/deep-research ~/.hermes/skills/research/deep-research
 ```
 
 </details>
-
-<a id="entry-dispatching-parallel-agents"></a>
 
 ### 5. [dispatching-parallel-agents](https://github.com/obra/superpowers/tree/main/skills/dispatching-parallel-agents) ⏳
 
@@ -249,11 +237,7 @@ cp -r superpowers/skills/dispatching-parallel-agents ~/.hermes/skills/meta/dispa
 
 </details>
 
-<a id="cat-mcp-api"></a>
-
 ## MCP / API
-
-<a id="entry-cloudflare-mcp"></a>
 
 ### 1. [Cloudflare MCP](https://github.com/cloudflare/mcp-server-cloudflare) ⏳
 
