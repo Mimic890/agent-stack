@@ -50,6 +50,180 @@ cp -r skills/skill-creator ~/.hermes/skills/meta/skill-creator
 
 </details>
 
+### 2. [ponytail](https://github.com/DietrichGebert/ponytail)
+
+Makes coding agents think like a lazy senior dev — the best code is the code you never wrote.
+
+A ruleset plus skills (review, audit, debt, gain) that push the agent to reuse instead of write and delete instead of add. Ships as a plugin for ~20 harnesses, with hooks and strength levels via /ponytail lite|full|ultra.
+
+*Tested in Claude Code — it sold me.*
+
+`219 968★ · last push 2026-12-26 · license MIT`
+
+<details><summary>Install</summary>
+
+**claude-code**
+
+```sh
+/plugin marketplace add DietrichGebert/ponytail
+/plugin install ponytail@ponytail
+```
+
+**codex**
+
+```sh
+codex plugin marketplace add DietrichGebert/ponytail
+codex plugin add ponytail@ponytail
+```
+
+**opencode**
+
+```sh
+opencode plugin add @dietrichgebert/ponytail
+```
+
+**pi**
+
+```sh
+pi install git:github.com/DietrichGebert/ponytail
+```
+
+**hermes**
+
+```sh
+npx skills add DietrichGebert/ponytail --skill ponytail -a hermes-agent -g
+```
+
+</details>
+
+### 3. [office-files (docx · pdf · pptx · xlsx)](https://github.com/anthropics/skills/tree/main/skills) ⏳
+
+Anthropic's four document skills — read, write and edit Word, PDF, PowerPoint and Excel files.
+
+One skill per format: docx, pdf, pptx and xlsx. They handle the ugly parts (OOXML internals, PDF forms and extraction, slide layouts, spreadsheets with formulas) so the agent does not hand-roll a converter. Useful for real documents no matter what the agent codes in.
+
+*Added without a test — nobody likes office formats.*
+
+`212 427★ · last push 2026-12-22 · license none`
+
+<details><summary>Install</summary>
+
+**claude-code**
+
+```sh
+npx skills add anthropics/skills --skill docx --skill pdf --skill pptx --skill xlsx -a claude-code -g
+```
+
+**codex**
+
+```sh
+npx skills add anthropics/skills --skill docx --skill pdf --skill pptx --skill xlsx -a codex -g
+```
+
+**opencode**
+
+```sh
+npx skills add anthropics/skills --skill docx --skill pdf --skill pptx --skill xlsx -a opencode -g
+```
+
+**pi**
+
+```sh
+npx skills add anthropics/skills --skill docx --skill pdf --skill pptx --skill xlsx -a pi -g
+```
+
+**hermes**
+
+```sh
+cp -r anthropics/skills/skills/{docx,pdf,pptx,xlsx} ~/.hermes/skills/documents/
+```
+
+</details>
+
+### 4. [deep-research](https://github.com/google-gemini/demolab/tree/main/skills/deep-research) ⏳
+
+Multi-agent research — parallel subagents, primary sources, one cited report.
+
+From Google's Gemini demos. Acts as a lead researcher: splits the topic into 3-5 non-overlapping sub-questions, spawns parallel research subagents with a search budget, cancels stalled tracks, then synthesizes a report with inline clickable citations and an Unresolved section for gaps.
+
+`10 609★ · last push 2026-12-24 · license Apache-2.0`
+
+<details><summary>Install</summary>
+
+**claude-code**
+
+```sh
+npx skills add google-gemini/demolab --skill deep-research -a claude-code -g
+```
+
+**codex**
+
+```sh
+npx skills add google-gemini/demolab --skill deep-research -a codex -g
+```
+
+**opencode**
+
+```sh
+npx skills add google-gemini/demolab --skill deep-research -a opencode -g
+```
+
+**pi**
+
+```sh
+npx skills add google-gemini/demolab --skill deep-research -a pi -g
+```
+
+**hermes**
+
+```sh
+cp -r demolab/skills/deep-research ~/.hermes/skills/research/deep-research
+```
+
+</details>
+
+### 5. [dispatching-parallel-agents](https://github.com/obra/superpowers/tree/main/skills/dispatching-parallel-agents) ⏳
+
+When 2+ tasks are independent, fan them out to one subagent per domain and review.
+
+From superpowers. Tells the agent when parallel dispatch pays off (independent failures, separate subsystems) and when it does not (shared state, related bugs), how to scope each subagent's context, dispatch them all at once and integrate the results.
+
+`343 985★ · last push 2026-12-25 · license MIT`
+
+<details><summary>Install</summary>
+
+**claude-code**
+
+```sh
+npx skills add obra/superpowers --skill dispatching-parallel-agents -a claude-code -g
+```
+
+**codex**
+
+```sh
+npx skills add obra/superpowers --skill dispatching-parallel-agents -a codex -g
+```
+
+**opencode**
+
+```sh
+npx skills add obra/superpowers --skill dispatching-parallel-agents -a opencode -g
+```
+
+**pi**
+
+```sh
+npx skills add obra/superpowers --skill dispatching-parallel-agents -a pi -g
+```
+
+**hermes**
+
+```sh
+cp -r superpowers/skills/dispatching-parallel-agents ~/.hermes/skills/meta/dispatching-parallel-agents
+```
+
+</details>
+
 ## MCP / API
 
 ### 1. [Cloudflare MCP](https://github.com/cloudflare/mcp-server-cloudflare) ⏳
