@@ -14,6 +14,7 @@ My AI stack — what I actually use. This is not a "top 50 tools" list: everythi
   - 3. [office-files (docx · pdf · pptx · xlsx)](#3-office-files-docx--pdf--pptx--xlsx)
   - 4. [deep-research](#4-deep-research-)
   - 5. [dispatching-parallel-agents](#5-dispatching-parallel-agents-)
+  - 6. [humanizer-ru](#6-humanizer-ru)
 - [MCP / API](#mcp--api)
   - 1. [Cloudflare MCP](#1-cloudflare-mcp-)
 
@@ -233,6 +234,50 @@ npx skills add obra/superpowers --skill dispatching-parallel-agents -a pi -g
 
 ```sh
 cp -r superpowers/skills/dispatching-parallel-agents ~/.hermes/skills/meta/dispatching-parallel-agents
+```
+
+</details>
+
+### 6. [humanizer-ru](https://github.com/thevseprod/humanizer-ru)
+
+Strips AI tells from text, with separate rule sets for Russian and English.
+
+Catches what most humanizers miss in Russian: the em dash habit, officialese, marketing filler, self-answered questions, translation grammar. Auto-detects the language and applies the Russian or English rules, works in two passes and keeps facts and numbers intact. Single SKILL.md, no dependencies.
+
+*Replaces the English-only blader/humanizer.*
+
+`61★ · last push 2026-10-19 · license MIT`
+
+<details><summary>Install</summary>
+
+**claude-code**
+
+```sh
+npx skills add thevseprod/humanizer-ru -g -a claude-code
+```
+
+**codex**
+
+```sh
+npx skills add thevseprod/humanizer-ru -g -a codex
+```
+
+**opencode**
+
+```sh
+npx skills add thevseprod/humanizer-ru -g -a opencode
+```
+
+**pi**
+
+```sh
+npx skills add thevseprod/humanizer-ru -g -a pi
+```
+
+**hermes**
+
+```sh
+curl -sL https://raw.githubusercontent.com/thevseprod/humanizer-ru/main/SKILL.md -o ~/.hermes/skills/creative/humanizer-ru/SKILL.md
 ```
 
 </details>

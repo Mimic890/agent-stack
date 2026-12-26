@@ -205,3 +205,35 @@ entries:
       pushed: 2026-12-25
       license: MIT
       checked: 2026-12-26
+
+  - id: humanizer-ru
+    category: skills
+    rank: 6
+    name: humanizer-ru
+    url: https://github.com/thevseprod/humanizer-ru
+    summary: Strips AI tells from text, with separate rule sets for Russian and English.
+    description: >
+      Catches what most humanizers miss in Russian: the em dash habit, officialese,
+      marketing filler, self-answered questions, translation grammar. Auto-detects the
+      language and applies the Russian or English rules, works in two passes and keeps
+      facts and numbers intact. Single SKILL.md, no dependencies.
+    install:
+      - agent: claude-code
+        cmd: npx skills add thevseprod/humanizer-ru -g -a claude-code
+      - agent: codex
+        cmd: npx skills add thevseprod/humanizer-ru -g -a codex
+      - agent: opencode
+        cmd: npx skills add thevseprod/humanizer-ru -g -a opencode
+      - agent: pi
+        cmd: npx skills add thevseprod/humanizer-ru -g -a pi
+      - agent: hermes
+        cmd: curl -sL https://raw.githubusercontent.com/thevseprod/humanizer-ru/main/SKILL.md -o ~/.hermes/skills/creative/humanizer-ru/SKILL.md
+    used: true
+    tested: false
+    notes: Replaces the English-only blader/humanizer.
+    github:
+      repo: thevseprod/humanizer-ru
+      stars: 61
+      pushed: 2026-10-19
+      license: MIT
+      checked: 2026-12-26
