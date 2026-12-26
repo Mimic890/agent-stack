@@ -83,20 +83,23 @@ def render(data) -> str:
     order = [c["id"] for c in data.get("categories", [])]
     entries = list(data.get("entries", []))
 
-    out: list[str] = []
-    out.append("# agent-stack")
-    out.append("")
-    out.append(
+    head: list[str] = []
+    head.append("# agent-stack")
+    head.append("")
+    head.append(
         "My AI stack — what I actually use. This is not a \"top 50 tools\" list: "
         "everything here is something I've tried myself, and each category is ranked "
         "from \"I use this daily\" to \"worth knowing about\"."
     )
-    out.append("")
-    out.append("🧪 tested, not in daily use · ⏳ not tested yet · unmarked = in daily use")
-    out.append("")
-    out.append("> Generated from [`stack.yaml`](stack.yaml) by `scripts/sync.py`. "
-               "Edit that file, not this one.")
-    out.append("")
+    head.append("")
+    head.append("🧪 tested, not in daily use · ⏳ not tested yet · unmarked = in daily use")
+    head.append("")
+    head.append("> Generated from [`stack.yaml`](stack.yaml) by `scripts/sync.py`. "
+                "Edit that file, not this one.")
+    head.append("")
+
+    toc: list[str] = ["<details><summary>Contents</summary>", ""]
+    out: list[str] = []
 
     for cid in order:
         items = sorted(
@@ -105,19 +108,27 @@ def render(data) -> str:
         )
         if not items:
             continue
-        out.append(f"## {titles.get(cid, cid)}")
+        title = titles.get(cid, cid)
+        out.append(f'<a id="cat-{cid}"></a>')
         out.append("")
+        out.append(f"## {title}")
+        out.append("")
+        toc.append(f"- [{title}](#cat-{cid})")
         for i, e in enumerate(items, 1):
             name = e.get("name", e.get("id", "?"))
             url = e.get("url", "")
+            eid = str(e.get("id", f"item-{i}"))
             if e.get("used"):
                 badge = ""
             elif e.get("tested"):
                 badge = " 🧪"
             else:
                 badge = " ⏳"
+            out.append(f'<a id="entry-{eid}"></a>')
+            out.append("")
             out.append(f"### {i}. [{name}]({url}){badge}")
             out.append("")
+            toc.append(f"  - {i}. [{name}](#entry-{eid})")
             if e.get("summary"):
                 out.append(q(e["summary"]))
                 out.append("")
@@ -145,6 +156,8 @@ def render(data) -> str:
                     out.append("")
                 out.append("</details>")
                 out.append("")
+    toc += ["", "</details>", ""]
+
     checks = [str((e.get("github") or {}).get("checked")) for e in entries]
     checks = [c for c in checks if c and c != "None"]
     stamp = max(checks) if checks else ""
@@ -152,7 +165,7 @@ def render(data) -> str:
     out.append("")
     out.append(f"Last GitHub check: {stamp}")
     out.append("")
-    return "\n".join(out)
+    return "\n".join(head + toc + out)
 
 
 def main() -> int:
