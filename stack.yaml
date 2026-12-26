@@ -1,0 +1,75 @@
+# agent-stack data. README.md is generated from this file.
+# Everything here is hand-edited EXCEPT the `github:` block of each entry —
+# scripts/sync.py rewrites it weekly from the GitHub API.
+
+version: 1
+
+categories:
+  - {id: harnesses, title: "Harnesses"}
+  - {id: skills, title: "Skills"}
+  - {id: mcp-api, title: "MCP / API"}
+  - {id: system-prompts, title: "System prompts"}
+  - {id: sites, title: "Sites & services"}
+
+entries:
+  - id: skill-creator
+    category: skills
+    rank: 1
+    name: skill-creator
+    url: https://github.com/anthropics/skills/tree/main/skills/skill-creator
+    summary: Meta-skill that creates, tests and tunes other skills.
+    description: >
+      Walks an agent through the whole skill lifecycle: interviews the intent,
+      drafts the skill, writes test prompts, runs evals, shows the results and
+      iterates. Ships scripts for quantitative benchmarks and description tuning.
+    install:
+      - agent: claude-code
+        cmd: npx skills add anthropics/skills --skill skill-creator -a claude-code -g
+      - agent: codex
+        cmd: Built in — type `$skill-creator` in Codex, nothing to install.
+      - agent: opencode
+        cmd: npx skills add anthropics/skills --skill skill-creator -a opencode -g
+      - agent: pi
+        cmd: npx skills add anthropics/skills --skill skill-creator -a pi -g
+      - agent: hermes
+        cmd: cp -r skills/skill-creator ~/.hermes/skills/meta/skill-creator
+    used: true
+    tested: true
+    notes: ""
+    github: # auto — rewritten by scripts/sync.py
+      repo: anthropics/skills
+      stars: 212423
+      pushed: 2026-12-22
+      license: none
+      checked: 2026-12-26
+
+  - id: cloudflare-mcp
+    category: mcp-api
+    rank: 1
+    name: Cloudflare MCP
+    url: https://github.com/cloudflare/mcp-server-cloudflare
+    summary: Cloudflare's MCP servers — account, docs, Workers and more, from the agent.
+    description: >
+      A set of MCP servers for Cloudflare services (docs, browser rendering,
+      containers, observability and more). The recommended general-purpose entry
+      point is the API server at https://mcp.cloudflare.com/mcp (repo: cloudflare/mcp).
+    install:
+      - agent: claude-code
+        cmd: claude mcp add --transport http cloudflare https://mcp.cloudflare.com/mcp
+      - agent: codex
+        cmd: codex mcp add cloudflare --url https://mcp.cloudflare.com/mcp
+      - agent: opencode
+        cmd: |
+          // opencode.json
+          { "mcp": { "cloudflare": { "type": "remote", "url": "https://mcp.cloudflare.com/mcp" } } }
+      - agent: hermes
+        cmd: hermes mcp add cloudflare --url https://mcp.cloudflare.com/mcp
+    used: false
+    tested: false
+    notes: ""
+    github: # auto — rewritten by scripts/sync.py
+      repo: cloudflare/mcp-server-cloudflare
+      stars: 4557
+      pushed: 2026-12-21
+      license: Apache-2.0
+      checked: 2026-12-26
