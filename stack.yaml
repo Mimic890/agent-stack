@@ -39,7 +39,7 @@ entries:
     notes: ""
     github: # auto — rewritten by scripts/sync.py
       repo: obra/superpowers
-      stars: 344755
+      stars: 344884
       pushed: 2026-12-25
       license: MIT
       checked: &id001 2026-12-28
@@ -70,7 +70,7 @@ entries:
     notes: ""
     github: # auto — rewritten by scripts/sync.py
       repo: cloudflare/mcp-server-cloudflare
-      stars: 4559
+      stars: 4560
       pushed: 2026-12-21
       license: Apache-2.0
       checked: *id001
@@ -104,7 +104,7 @@ entries:
     notes: Tested in Claude Code — it sold me.
     github:
       repo: DietrichGebert/ponytail
-      stars: 220812
+      stars: 220962
       pushed: 2026-12-14
       license: MIT
       checked: *id001
@@ -135,7 +135,7 @@ entries:
     notes: Tested — it just works.
     github:
       repo: anthropics/skills
-      stars: 212952
+      stars: 213044
       pushed: 2026-12-22
       license: none
       checked: *id001
@@ -166,7 +166,7 @@ entries:
     notes: ""
     github:
       repo: google-gemini/demolab
-      stars: 11559
+      stars: 11603
       pushed: 2026-12-24
       license: Apache-2.0
       checked: *id001
@@ -197,7 +197,7 @@ entries:
     notes: ""
     github:
       repo: obra/superpowers
-      stars: 344755
+      stars: 344884
       pushed: 2026-12-25
       license: MIT
       checked: *id001
@@ -262,7 +262,7 @@ entries:
     notes: Needs node 22+ (npx). Search test returned view-transition guides.
     github:
       repo: GoogleChrome/modern-web-guidance
-      stars: 31941
+      stars: 31967
       pushed: 2026-12-14
       license: Apache-2.0
       checked: *id001
