@@ -15,6 +15,7 @@ My AI stack — what I actually use. This is not a "top 50 tools" list: everythi
   - 4. [deep-research](#4-deep-research-)
   - 5. [dispatching-parallel-agents](#5-dispatching-parallel-agents-)
   - 6. [humanizer-ru](#6-humanizer-ru)
+  - 7. [modern-web-guidance](#7-modern-web-guidance-)
 - [MCP / API](#mcp--api)
   - 1. [Cloudflare MCP](#1-cloudflare-mcp-)
 
@@ -28,7 +29,7 @@ Writing skills as TDD — baseline failure first, then the smallest skill that f
 
 From superpowers. Treats a skill like production code: run a pressure scenario, watch the agent fail without the skill, write the minimal skill, verify compliance, then close the loopholes the agent rationalises its way into. Plain Markdown, no scripts, works in any harness.
 
-`343 985★ · last push 2026-12-25 · license MIT`
+`344 755★ · last push 2026-12-25 · license MIT`
 
 <details><summary>Install</summary>
 
@@ -72,7 +73,7 @@ A ruleset plus skills (review, audit, debt, gain) that push the agent to reuse i
 
 *Tested in Claude Code — it sold me.*
 
-`219 968★ · last push 2026-12-26 · license MIT`
+`220 812★ · last push 2026-12-14 · license MIT`
 
 <details><summary>Install</summary>
 
@@ -118,7 +119,7 @@ One skill per format: docx, pdf, pptx and xlsx. They handle the ugly parts (OOXM
 
 *Tested — it just works.*
 
-`212 427★ · last push 2026-12-22 · license none`
+`212 952★ · last push 2026-12-22 · license none`
 
 <details><summary>Install</summary>
 
@@ -160,7 +161,7 @@ Multi-agent research — parallel subagents, primary sources, one cited report.
 
 From Google's Gemini demos. Acts as a lead researcher: splits the topic into 3-5 non-overlapping sub-questions, spawns parallel research subagents with a search budget, cancels stalled tracks, then synthesizes a report with inline clickable citations and an Unresolved section for gaps.
 
-`10 609★ · last push 2026-12-24 · license Apache-2.0`
+`11 559★ · last push 2026-12-24 · license Apache-2.0`
 
 <details><summary>Install</summary>
 
@@ -202,7 +203,7 @@ When 2+ tasks are independent, fan them out to one subagent per domain and revie
 
 From superpowers. Tells the agent when parallel dispatch pays off (independent failures, separate subsystems) and when it does not (shared state, related bugs), how to scope each subagent's context, dispatch them all at once and integrate the results.
 
-`343 985★ · last push 2026-12-25 · license MIT`
+`344 755★ · last push 2026-12-25 · license MIT`
 
 <details><summary>Install</summary>
 
@@ -282,6 +283,50 @@ curl -sL https://raw.githubusercontent.com/thevseprod/humanizer-ru/main/SKILL.md
 
 </details>
 
+### 7. [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) 🧪
+
+Makes the agent look up modern HTML/CSS/JS guidance before writing 2014-era code.
+
+Google Chrome's skill: before any web UI work it searches a live guide corpus (view transitions, scroll-driven animations, anchor positioning, container queries, dialogs, forms, INP/LCP, sanitization and more), retrieves the guide and applies it. Also has a legacy-scan mode for open-ended modernization. Needs node/npx at runtime (calls npx modern-web-guidance).
+
+*Needs node 22+ (npx). Search test returned view-transition guides.*
+
+`31 941★ · last push 2026-12-14 · license Apache-2.0`
+
+<details><summary>Install</summary>
+
+**claude-code**
+
+```sh
+npx skills add GoogleChrome/modern-web-guidance --skill modern-web-guidance -a claude-code -g
+```
+
+**codex**
+
+```sh
+npx skills add GoogleChrome/modern-web-guidance --skill modern-web-guidance -a codex -g
+```
+
+**opencode**
+
+```sh
+npx skills add GoogleChrome/modern-web-guidance --skill modern-web-guidance -a opencode -g
+```
+
+**pi**
+
+```sh
+npx skills add GoogleChrome/modern-web-guidance --skill modern-web-guidance -a pi -g
+```
+
+**hermes**
+
+```sh
+git clone --depth 1 https://github.com/GoogleChrome/modern-web-guidance /tmp/mwg && cp -r /tmp/mwg/skills/modern-web-guidance ~/.hermes/skills/web/
+```
+
+</details>
+
 ## MCP / API
 
 ### 1. [Cloudflare MCP](https://github.com/cloudflare/mcp-server-cloudflare) ⏳
@@ -290,7 +335,7 @@ Cloudflare's MCP servers — account, docs, Workers and more, from the agent.
 
 A set of MCP servers for Cloudflare services (docs, browser rendering, containers, observability and more). The recommended general-purpose entry point is the API server at https://mcp.cloudflare.com/mcp (repo: cloudflare/mcp).
 
-`4 557★ · last push 2026-12-21 · license Apache-2.0`
+`4 559★ · last push 2026-12-21 · license Apache-2.0`
 
 <details><summary>Install</summary>
 
@@ -323,4 +368,4 @@ hermes mcp add cloudflare --url https://mcp.cloudflare.com/mcp
 
 ---
 
-Last GitHub check: 2026-12-26
+Last GitHub check: 2026-12-28

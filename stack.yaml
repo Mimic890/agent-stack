@@ -39,10 +39,10 @@ entries:
     notes: ""
     github: # auto — rewritten by scripts/sync.py
       repo: obra/superpowers
-      stars: 343985
+      stars: 344755
       pushed: 2026-12-25
       license: MIT
-      checked: 2026-12-26
+      checked: &id001 2026-12-28
 
   - id: cloudflare-mcp
     category: mcp-api
@@ -70,11 +70,10 @@ entries:
     notes: ""
     github: # auto — rewritten by scripts/sync.py
       repo: cloudflare/mcp-server-cloudflare
-      stars: 4557
+      stars: 4559
       pushed: 2026-12-21
       license: Apache-2.0
-      checked: 2026-12-26
-
+      checked: *id001
   - id: ponytail
     category: skills
     rank: 2
@@ -105,11 +104,10 @@ entries:
     notes: Tested in Claude Code — it sold me.
     github:
       repo: DietrichGebert/ponytail
-      stars: 219968
-      pushed: 2026-12-26
+      stars: 220812
+      pushed: 2026-12-14
       license: MIT
-      checked: 2026-12-26
-
+      checked: *id001
   - id: office-files
     category: skills
     rank: 3
@@ -137,11 +135,10 @@ entries:
     notes: Tested — it just works.
     github:
       repo: anthropics/skills
-      stars: 212427
+      stars: 212952
       pushed: 2026-12-22
       license: none
-      checked: 2026-12-26
-
+      checked: *id001
   - id: deep-research
     category: skills
     rank: 4
@@ -169,11 +166,10 @@ entries:
     notes: ""
     github:
       repo: google-gemini/demolab
-      stars: 10609
+      stars: 11559
       pushed: 2026-12-24
       license: Apache-2.0
-      checked: 2026-12-26
-
+      checked: *id001
   - id: dispatching-parallel-agents
     category: skills
     rank: 5
@@ -201,11 +197,10 @@ entries:
     notes: ""
     github:
       repo: obra/superpowers
-      stars: 343985
+      stars: 344755
       pushed: 2026-12-25
       license: MIT
-      checked: 2026-12-26
-
+      checked: *id001
   - id: humanizer-ru
     category: skills
     rank: 6
@@ -227,7 +222,8 @@ entries:
       - agent: pi
         cmd: npx skills add thevseprod/humanizer-ru -g -a pi
       - agent: hermes
-        cmd: curl -sL https://raw.githubusercontent.com/thevseprod/humanizer-ru/main/SKILL.md -o ~/.hermes/skills/creative/humanizer-ru/SKILL.md
+        cmd: curl -sL https://raw.githubusercontent.com/thevseprod/humanizer-ru/main/SKILL.md -o 
+          ~/.hermes/skills/creative/humanizer-ru/SKILL.md
     used: true
     tested: false
     notes: Replaces the English-only blader/humanizer.
@@ -236,4 +232,37 @@ entries:
       stars: 61
       pushed: 2026-10-19
       license: MIT
-      checked: 2026-12-26
+      checked: *id001
+  - id: modern-web-guidance
+    category: skills
+    rank: 7
+    name: modern-web-guidance
+    url: https://github.com/GoogleChrome/modern-web-guidance
+    summary: Makes the agent look up modern HTML/CSS/JS guidance before writing 2014-era code.
+    description: >
+      Google Chrome's skill: before any web UI work it searches a live guide corpus
+      (view transitions, scroll-driven animations, anchor positioning, container
+      queries, dialogs, forms, INP/LCP, sanitization and more), retrieves the guide
+      and applies it. Also has a legacy-scan mode for open-ended modernization.
+      Needs node/npx at runtime (calls npx modern-web-guidance).
+    install:
+      - agent: claude-code
+        cmd: npx skills add GoogleChrome/modern-web-guidance --skill modern-web-guidance -a claude-code -g
+      - agent: codex
+        cmd: npx skills add GoogleChrome/modern-web-guidance --skill modern-web-guidance -a codex -g
+      - agent: opencode
+        cmd: npx skills add GoogleChrome/modern-web-guidance --skill modern-web-guidance -a opencode -g
+      - agent: pi
+        cmd: npx skills add GoogleChrome/modern-web-guidance --skill modern-web-guidance -a pi -g
+      - agent: hermes
+        cmd: git clone --depth 1 https://github.com/GoogleChrome/modern-web-guidance /tmp/mwg && cp -r 
+          /tmp/mwg/skills/modern-web-guidance ~/.hermes/skills/web/
+    used: false
+    tested: true
+    notes: Needs node 22+ (npx). Search test returned view-transition guides.
+    github:
+      repo: GoogleChrome/modern-web-guidance
+      stars: 31941
+      pushed: 2026-12-14
+      license: Apache-2.0
+      checked: *id001
